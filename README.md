@@ -60,6 +60,8 @@ make experiment    # the full matrix on Delta, 20 seeds, about 81 minutes measur
 
 Measured on one Apple M5 Pro laptop (24 GB, macOS 27.2); the shell `time` lines are in `results/make_timings.txt`. The two `quick` runs produced byte-identical `episodes.jsonl`, `summary.json`, `summary.md` and `headline.md` (`results/determinism.txt`).
 
+CI (`.github/workflows/ci.yml`, Python 3.12 and 3.13 on Ubuntu) runs lint, `mypy --strict`, the 95 tests and `make verify-quick`, which reruns `quick` and compares it with the committed files. The first run on GitHub rebuilt `episodes.jsonl`, `summary.json`, `summary.md` and `headline.md` with the same SHA-256 hashes as this laptop.
+
 **The full run.** `make experiment` is 9 x 7 x 20 = 1,260 Delta episodes. It took 4,841 s of episode time (median 3.99 s, slowest 13.24 s per episode; `results/full/timing.json`), about 81 minutes wall clock against the 95 minutes estimated from the seed-0 crosscheck. No model and no network are involved.
 
 ## What it does

@@ -22,6 +22,5 @@ What this lab does not show, so nobody reads more into the numbers than they hol
 - **The network block in tests patches Python's socket layer.** Native code (deltalake's Rust core) does its own I/O; the suite only hands it local paths.
 
 ## Not yet run
-- The GitHub Actions workflow has not run yet (the repository has not been pushed): **[NOT YET RUN]**.
 - Throughput in rows per second at 1M and 10M rows was cut on purpose; rows per second on SQLite is not the finding here.
 - As-of reads ("what did the copy say at 09:30?") are not implemented.
