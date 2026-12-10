@@ -1,0 +1,77 @@
+{
+ "episodes": [
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.177,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1795,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1751,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1863,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1788,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1844,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1838,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1864,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1833,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.1901,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  }
+ ],
+ "per_episode_max_seconds": 0.1901,
+ "per_episode_median_seconds": 0.1838,
+ "total_seconds": 1.94
+}

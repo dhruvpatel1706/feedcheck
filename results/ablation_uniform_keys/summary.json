@@ -1,0 +1,194 @@
+{
+ "plan": {
+  "config": {
+   "fail_alarm_after": 3,
+   "heartbeat_every": 10,
+   "index_updated_at": true,
+   "max_backoff": 960,
+   "poll_interval": 60,
+   "reorder_dup_pct": 10,
+   "reorder_max_delay_polls": 5,
+   "stale_after": 180,
+   "strategy": {
+    "compare_every": 3600,
+    "fanout": 4,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 64
+   }
+  },
+  "scenarios": {
+   "out_of_order": {
+    "boundary_share": 0.0,
+    "delete_share": 0.0,
+    "duration": 14400,
+    "frozen": 0,
+    "hot_share": 0.0,
+    "hot_window": 200,
+    "initial_rows": 20000,
+    "insert_share": 0.25,
+    "late_max": 600,
+    "late_share": 0.0,
+    "name": "out_of_order",
+    "ops_per_second": 0.5,
+    "outage": 0,
+    "reorder": 3600,
+    "silent_share": 0.0
+   }
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "sink": "memory",
+  "strategies": [
+   "cdc",
+   "cdc_unguarded"
+  ]
+ },
+ "rows": [
+  {
+   "changes": {
+    "boundary": 0,
+    "delete": 0,
+    "insert": 9045,
+    "late": 0,
+    "silent_update": 0,
+    "update": 26838
+   },
+   "compares_mean": 0.0,
+   "consistent_episodes": 5,
+   "detect_delay": {},
+   "duplicates_mean": 131.8,
+   "episodes": 5,
+   "false_alarms": 0,
+   "hashes_transferred_mean": 0.0,
+   "lag": {
+    "max": 359,
+    "p50": 37,
+    "p95": 273,
+    "p99": 342
+   },
+   "lag_by_kind": {
+    "boundary": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    },
+    "delete": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    },
+    "late": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    },
+    "silent_update": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    }
+   },
+   "missed": {
+    "boundary": 0,
+    "delete": 0,
+    "insert": 0,
+    "late": 0,
+    "silent_update": 0,
+    "update": 0
+   },
+   "missed_pct": {
+    "boundary": null,
+    "delete": null,
+    "insert": 0.0,
+    "late": null,
+    "silent_update": null,
+    "update": 0.0
+   },
+   "rows_read_source_mean": 7176.6,
+   "rows_transferred_mean": 7176.6,
+   "scenario": "out_of_order",
+   "sink_rows_scanned_mean": 0.0,
+   "sink_writes_mean": 7171.6,
+   "strategy": "cdc",
+   "undetected": {},
+   "wrong_rows_max": 0,
+   "wrong_rows_mean": 0.0
+  },
+  {
+   "changes": {
+    "boundary": 0,
+    "delete": 0,
+    "insert": 9045,
+    "late": 0,
+    "silent_update": 0,
+    "update": 26838
+   },
+   "compares_mean": 0.0,
+   "consistent_episodes": 2,
+   "detect_delay": {},
+   "duplicates_mean": 131.8,
+   "episodes": 5,
+   "false_alarms": 0,
+   "hashes_transferred_mean": 0.0,
+   "lag": {
+    "max": 359,
+    "p50": 37,
+    "p95": 273,
+    "p99": 342
+   },
+   "lag_by_kind": {
+    "boundary": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    },
+    "delete": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    },
+    "late": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    },
+    "silent_update": {
+     "max": null,
+     "p50": null,
+     "p95": null
+    }
+   },
+   "missed": {
+    "boundary": 0,
+    "delete": 0,
+    "insert": 0,
+    "late": 0,
+    "silent_update": 0,
+    "update": 7
+   },
+   "missed_pct": {
+    "boundary": null,
+    "delete": null,
+    "insert": 0.0,
+    "late": null,
+    "silent_update": null,
+    "update": 0.0
+   },
+   "rows_read_source_mean": 7176.6,
+   "rows_transferred_mean": 7176.6,
+   "scenario": "out_of_order",
+   "sink_rows_scanned_mean": 0.0,
+   "sink_writes_mean": 7303.4,
+   "strategy": "cdc_unguarded",
+   "undetected": {},
+   "wrong_rows_max": 3,
+   "wrong_rows_mean": 1.4
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+Wall time of each make target, measured on 2026-12-10 with zsh's `time` around the target
+(output redirected to a log). Lines copied from the shell; only the scratch log path is shortened to "...". Machine: Apple M5 Pro,
+24 GB (sysctl hw.memsize = 25769803776), macOS 27.2, Python 3.12.16.
+
+$ time (make quick > quick_make.log 2>&1)
+( make quick > ... 2>&1; )  101.27s user 5.40s system 95% cpu 1:52.20 total
+
+$ time (make crosscheck > crosscheck_make.log 2>&1)
+( make crosscheck > ... 2>&1; )  289.56s user 97.52s system 136% cpu 4:43.62 total
+
+$ time (make sweep > sweep_make.log 2>&1)
+( make sweep > ... 2>&1; )  14.92s user 0.08s system 99% cpu 15.032 total
+
+$ time (make counterexamples > ce_make.log 2>&1)
+( make counterexamples > ... 2>&1; )  8.55s user 0.07s system 99% cpu 8.655 total
+
+$ time (make determinism > det_make.log 2>&1)
+( make determinism > ... 2>&1; )  103.57s user 3.96s system 94% cpu 1:54.10 total
+
+Sum: 112.20 + 283.62 + 15.03 + 8.66 + 114.10 = 533.61 s (about 9 minutes).

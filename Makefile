@@ -8,7 +8,8 @@ QUICK_SEEDS ?= 0-4
 FULL_SEEDS ?= 0-19
 
 .PHONY: help sync test test-fast lint typecheck check quick crosscheck sweep \
-        counterexamples determinism reproduce experiment verify-quick clean
+        counterexamples determinism reproduce experiment verify-quick clean \
+        ablation-uniform-keys
 
 help:
 	@echo "make check        lint, types and the full test suite"
@@ -66,7 +67,7 @@ determinism:
 	$(RUN) feedcheck same-files results/quick results/_scratch/quick_again \
 		| tee results/determinism.txt
 
-reproduce: quick crosscheck sweep counterexamples determinism
+reproduce: quick crosscheck sweep counterexamples determinism ablation-uniform-keys
 
 # Tonight: every cell on the Delta sink with 20 seeds.
 experiment:
@@ -79,3 +80,10 @@ verify-quick: determinism
 
 clean:
 	rm -rf results/_scratch .pytest_cache .mypy_cache .ruff_cache .hypothesis
+
+# Workload ablation: the out-of-order scenario with uniformly random keys (no hot rows).
+ablation-uniform-keys:
+	@mkdir -p results/ablation_uniform_keys
+	$(RUN) feedcheck experiment --sink memory --seeds $(QUICK_SEEDS) --scenarios out_of_order \
+		--strategies cdc,cdc_unguarded --set hot_share=0 --out results/ablation_uniform_keys \
+		2>&1 | tee results/ablation_uniform_keys/run.log

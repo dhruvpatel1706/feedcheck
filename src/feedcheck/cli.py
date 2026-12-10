@@ -13,6 +13,7 @@ from pathlib import Path
 from feedcheck.experiment import (
     Plan,
     parse_names,
+    parse_overrides,
     parse_seeds,
     run_plan,
     run_sweep,
@@ -70,6 +71,7 @@ def _experiment(args: argparse.Namespace) -> int:
         seeds=parse_seeds(args.seeds),
         sink=args.sink,
         cfg=RunConfig(),
+        overrides=parse_overrides(args.set),
     )
     workdir = Path(args.workdir) if args.workdir else None
     if workdir:
@@ -125,6 +127,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sink", choices=("memory", "delta"), default="delta")
     p.add_argument("--out", required=True)
     p.add_argument("--workdir", default=None, help="where Delta tables live during a run")
+    p.add_argument(
+        "--set",
+        action="append",
+        metavar="FIELD=VALUE",
+        help="override a scenario field for every scenario, e.g. --set hot_share=0",
+    )
     p.set_defaults(func=_experiment)
 
     p = sub.add_parser("sweep-checksum", help="checksum compare cost against bucket shape")

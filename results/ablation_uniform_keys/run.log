@@ -1,0 +1,12 @@
+[1/10] out_of_order cdc seed=0 sink=memory wrong=0 0.18s
+[2/10] out_of_order cdc_unguarded seed=0 sink=memory wrong=3 0.18s
+[3/10] out_of_order cdc seed=1 sink=memory wrong=0 0.18s
+[4/10] out_of_order cdc_unguarded seed=1 sink=memory wrong=0 0.19s
+[5/10] out_of_order cdc seed=2 sink=memory wrong=0 0.18s
+[6/10] out_of_order cdc_unguarded seed=2 sink=memory wrong=1 0.18s
+[7/10] out_of_order cdc seed=3 sink=memory wrong=0 0.18s
+[8/10] out_of_order cdc_unguarded seed=3 sink=memory wrong=3 0.19s
+[9/10] out_of_order cdc seed=4 sink=memory wrong=0 0.18s
+[10/10] out_of_order cdc_unguarded seed=4 sink=memory wrong=0 0.19s
+Headline needs all_faults with watermark_gt, both compares and cdc.
+

@@ -14,7 +14,7 @@ import sys
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +22,7 @@ from feedcheck.metrics import KINDS, EpisodeResult, percentile
 from feedcheck.model import Schedule
 from feedcheck.runner import RunConfig, run_episode
 from feedcheck.strategies import STRATEGY_NAMES, StrategyConfig
-from feedcheck.workload import SCENARIOS, generate
+from feedcheck.workload import SCENARIOS, Scenario, generate
 
 ALARM_FOR = {
     "outage": "source_unavailable",
@@ -49,6 +49,27 @@ class Plan:
     seeds: tuple[int, ...]
     sink: str = "memory"
     cfg: RunConfig = field(default_factory=RunConfig)
+    overrides: tuple[tuple[str, str], ...] = ()  # scenario fields, e.g. (("hot_share", "0"),)
+
+    def scenario(self, name: str) -> Scenario:
+        sc = SCENARIOS[name]
+        types = {f.name: type(getattr(sc, f.name)) for f in fields(sc)}
+        changes: dict[str, Any] = {}
+        for key, value in self.overrides:
+            if key not in types or key == "name":
+                raise SystemExit(f"unknown scenario field {key!r}; known: {sorted(types)}")
+            changes[key] = types[key](value)
+        return replace(sc, **changes)
+
+
+def parse_overrides(items: list[str] | None) -> tuple[tuple[str, str], ...]:
+    out = []
+    for item in items or []:
+        key, sep, value = item.partition("=")
+        if not sep:
+            raise SystemExit(f"--set expects field=value, got {item!r}")
+        out.append((key.strip(), value.strip()))
+    return tuple(out)
 
 
 def parse_seeds(text: str) -> tuple[int, ...]:
@@ -106,7 +127,7 @@ def run_plan(
     done = 0
     for scen in plan.scenarios:
         for seed in plan.seeds:
-            schedule = generate(SCENARIOS[scen], seed, plan.cfg.poll_interval)
+            schedule = generate(plan.scenario(scen), seed, plan.cfg.poll_interval)
             for strat in plan.strategies:
                 t0 = time.perf_counter()
                 result = run_episode(schedule, strat, plan.cfg, sink=plan.sink, workdir=workdir)
@@ -151,7 +172,7 @@ def run_plan(
 
 def plan_meta(plan: Plan) -> dict[str, Any]:
     return {
-        "scenarios": {s: asdict(SCENARIOS[s]) for s in plan.scenarios},
+        "scenarios": {s: asdict(plan.scenario(s)) for s in plan.scenarios},
         "strategies": list(plan.strategies),
         "seeds": list(plan.seeds),
         "sink": plan.sink,
