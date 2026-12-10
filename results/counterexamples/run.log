@@ -1,0 +1,8 @@
+hard_delete: found (watermark_gt, up to 2000 examples)
+silent_update: found (watermark_gt, up to 2000 examples)
+late_commit: found (watermark_gt, up to 2000 examples)
+boundary_gt: found (watermark_gt, up to 2000 examples)
+boundary_ge: none found (watermark_ge, up to 2000 examples)
+late_commit_lookback: found (watermark_lookback, up to 2000 examples)
+reorder_unguarded: found (cdc_unguarded, up to 2000 examples)
+reorder_guarded: none found (cdc, up to 2000 examples)

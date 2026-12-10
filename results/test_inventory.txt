@@ -1,0 +1,12 @@
+$ PYTHONPATH=src uv run --frozen pytest --collect-only -q
+   1 
+   1 94 tests collected in 0.13s
+   3 tests/test_checksum.py
+  13 tests/test_monitor.py
+   5 tests/test_network_block.py
+   7 tests/test_properties.py
+   5 tests/test_runner.py
+   8 tests/test_sink.py
+  10 tests/test_source.py
+  30 tests/test_strategies.py
+  13 tests/test_workload.py

@@ -1,0 +1,1 @@
+feedcheck experiment --sink memory --seeds 0-4 --out results/quick

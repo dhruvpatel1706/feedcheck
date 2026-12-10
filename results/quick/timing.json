@@ -1,0 +1,2212 @@
+{
+ "episodes": [
+  {
+   "scenario": "control",
+   "seconds": 0.2318,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2291,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2796,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.3481,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.4311,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2285,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2101,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2422,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2641,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2599,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.305,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.3786,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2259,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2293,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2286,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2342,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2671,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.3607,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.4262,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2206,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2618,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2597,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2465,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2707,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.3267,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.3822,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2186,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2074,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2409,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2378,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2635,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.3369,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.4019,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2216,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "control",
+   "seconds": 0.2136,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2511,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2489,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.3852,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.3826,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.7368,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2299,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2519,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2551,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2557,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2753,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.3749,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.9031,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2866,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2618,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.292,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2847,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.4358,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.4404,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.8639,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2797,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2906,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2778,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2976,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.3488,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.45,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.8314,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2672,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2609,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.3041,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.308,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.325,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.423,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.8226,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2834,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 0.2756,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3148,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3309,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3357,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.479,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.6621,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3109,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.2866,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3579,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.341,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3368,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.4765,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 1.092,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.2783,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.2833,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3111,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.304,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.353,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.4249,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.7417,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.267,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.2539,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3141,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3265,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3699,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.4308,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.7235,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3338,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3846,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.4566,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.5,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.5014,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.5845,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 1.0254,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3432,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 0.3476,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3948,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3416,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.4863,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.504,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 1.1207,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.482,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3211,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3611,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.505,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.6636,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.5349,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.6696,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3104,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3337,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3483,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3693,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3701,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.4606,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.5788,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.2748,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.2827,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3487,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3239,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3392,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.4352,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.596,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3642,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.4519,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.4222,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3302,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.3474,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.4395,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.615,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.2891,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 0.2803,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3233,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3164,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3529,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.4387,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.5222,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2841,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2845,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3163,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3129,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3669,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3641,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.4267,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2306,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.23,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2607,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2686,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2987,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3329,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.4222,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2291,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2323,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2466,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2498,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2868,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3256,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3962,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2259,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2285,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2454,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.2508,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.303,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3796,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.7078,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.3819,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 0.4176,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.4659,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.4735,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.5273,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.84,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 1.4817,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.4221,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3282,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.4749,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3937,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.4805,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3696,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.459,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.259,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.4024,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.478,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3738,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3258,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.345,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3861,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2225,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2236,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2372,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.233,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2558,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3286,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3894,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2214,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2333,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2297,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2277,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2676,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.305,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.3884,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2152,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 0.2137,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2339,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2309,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2755,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3085,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3955,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2294,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2353,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2385,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2302,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2735,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3089,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3921,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2185,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2134,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2367,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2262,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2745,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3057,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3905,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2158,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2133,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2321,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2386,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2662,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3078,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3994,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.221,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2284,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.246,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2491,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2702,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.3385,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.393,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2254,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 0.2229,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2457,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2667,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2649,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3213,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.4047,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2225,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2133,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2356,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2327,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2605,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3122,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.4001,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.226,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2358,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2477,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2468,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2628,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3118,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3993,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2219,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2148,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2376,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2331,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2847,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3469,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.4393,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2311,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2148,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2386,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.235,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2707,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3168,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.3997,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2357,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 0.2182,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.248,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2324,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2578,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.3404,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.8106,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2303,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2308,
+   "seed": 0,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2484,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2356,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2612,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.3244,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.7832,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2272,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2457,
+   "seed": 1,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2406,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2398,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.268,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.333,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.822,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2222,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2201,
+   "seed": 2,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2426,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2592,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2631,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.3176,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.8234,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2252,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2225,
+   "seed": 3,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2473,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2396,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2701,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.3269,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.7986,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2442,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 0.2846,
+   "seed": 4,
+   "sink": "memory",
+   "strategy": "cdc_unguarded"
+  }
+ ],
+ "per_episode_max_seconds": 1.4817,
+ "per_episode_median_seconds": 0.303,
+ "total_seconds": 111.07
+}

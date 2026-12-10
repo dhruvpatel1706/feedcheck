@@ -1,0 +1,448 @@
+{
+ "episodes": [
+  {
+   "scenario": "control",
+   "seconds": 4.3644,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "control",
+   "seconds": 5.0692,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "control",
+   "seconds": 5.1251,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "control",
+   "seconds": 5.4655,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "control",
+   "seconds": 5.2755,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "control",
+   "seconds": 3.8813,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "control",
+   "seconds": 3.8357,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 3.8751,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 5.0523,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 5.2723,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 5.7886,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 5.7196,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 4.0322,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "hard_deletes",
+   "seconds": 4.0235,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 3.856,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 5.5457,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 5.1932,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 5.2051,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 5.1869,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 4.0143,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "silent_updates",
+   "seconds": 3.9854,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 3.8745,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 5.087,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 5.3508,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 5.0684,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 5.1136,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 4.0663,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "late_commits",
+   "seconds": 3.9712,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 3.9704,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 5.4413,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 5.6024,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 5.0261,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 5.334,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 3.9842,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "boundary",
+   "seconds": 4.251,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 3.4231,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 4.6263,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 4.8223,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 4.6727,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 4.6333,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 3.3731,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "outage",
+   "seconds": 3.6044,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 3.0904,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 4.9456,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 5.2108,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 5.0056,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 5.0563,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 3.1114,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "frozen_export",
+   "seconds": 2.542,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 3.8499,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 4.6202,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 5.2338,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 4.9419,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 5.2381,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 3.9441,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "out_of_order",
+   "seconds": 3.9106,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 2.8987,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_gt"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 4.4157,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_ge"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 4.4718,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_lookback"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 4.4565,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_full_compare"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 4.8341,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "watermark_checksum"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 3.003,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc"
+  },
+  {
+   "scenario": "all_faults",
+   "seconds": 3.0881,
+   "seed": 0,
+   "sink": "delta",
+   "strategy": "cdc_unguarded"
+  }
+ ],
+ "per_episode_max_seconds": 5.7886,
+ "per_episode_median_seconds": 4.6263,
+ "total_seconds": 283.21
+}

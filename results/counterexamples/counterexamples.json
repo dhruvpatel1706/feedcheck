@@ -1,0 +1,303 @@
+[
+ {
+  "family": "hard_delete",
+  "found": true,
+  "max_examples": 2000,
+  "minimal": {
+   "duplicates": 0,
+   "faults": [],
+   "final_mismatched_rows": 1,
+   "final_watermark": -101,
+   "initial_rows": [
+    1,
+    2
+   ],
+   "missed": {
+    "delete": 1
+   },
+   "ops": [
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 0,
+     "key": 1,
+     "kind": "delete",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    }
+   ],
+   "poll_interval": 5
+  },
+  "question": "Can watermark (>) miss a hard delete?",
+  "strategy": "watermark_gt"
+ },
+ {
+  "family": "silent_update",
+  "found": true,
+  "max_examples": 2000,
+  "minimal": {
+   "duplicates": 0,
+   "faults": [],
+   "final_mismatched_rows": 1,
+   "final_watermark": -101,
+   "initial_rows": [
+    1,
+    2
+   ],
+   "missed": {
+    "silent_update": 1
+   },
+   "ops": [
+    {
+     "after_read": false,
+     "amount_cents": 101,
+     "customer_id": 0,
+     "key": 1,
+     "kind": "silent_update",
+     "stamp_lag": 0,
+     "status": "paid",
+     "tick": 1
+    }
+   ],
+   "poll_interval": 5
+  },
+  "question": "Can watermark (>) miss an update?",
+  "strategy": "watermark_gt"
+ },
+ {
+  "family": "late_commit",
+  "found": true,
+  "max_examples": 2000,
+  "minimal": {
+   "duplicates": 0,
+   "faults": [],
+   "final_mismatched_rows": 1,
+   "final_watermark": 1,
+   "initial_rows": [
+    1,
+    2
+   ],
+   "missed": {
+    "insert": 1,
+    "late": 1
+   },
+   "ops": [
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 3,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 4,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 5,
+     "kind": "insert",
+     "stamp_lag": 5,
+     "status": "new",
+     "tick": 6
+    }
+   ],
+   "poll_interval": 5
+  },
+  "question": "Can watermark (>) miss a late commit?",
+  "strategy": "watermark_gt"
+ },
+ {
+  "family": "boundary_gt",
+  "found": true,
+  "max_examples": 2000,
+  "minimal": {
+   "duplicates": 0,
+   "faults": [],
+   "final_mismatched_rows": 1,
+   "final_watermark": 35,
+   "initial_rows": [
+    1,
+    2
+   ],
+   "missed": {
+    "boundary": 1,
+    "insert": 1
+   },
+   "ops": [
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 3,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 4,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 5,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 35
+    },
+    {
+     "after_read": true,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 6,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 35
+    }
+   ],
+   "poll_interval": 5
+  },
+  "question": "Can watermark (>) miss a same-second commit?",
+  "strategy": "watermark_gt"
+ },
+ {
+  "family": "boundary_ge",
+  "found": false,
+  "max_examples": 2000,
+  "question": "Can watermark (>=) miss a same-second commit?",
+  "strategy": "watermark_ge"
+ },
+ {
+  "family": "late_commit_lookback",
+  "found": true,
+  "max_examples": 2000,
+  "minimal": {
+   "duplicates": 16,
+   "faults": [],
+   "final_mismatched_rows": 1,
+   "final_watermark": 12,
+   "initial_rows": [
+    1,
+    2
+   ],
+   "missed": {
+    "insert": 1,
+    "late": 1
+   },
+   "ops": [
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 3,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 4,
+     "kind": "insert",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 12
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 1,
+     "key": 5,
+     "kind": "insert",
+     "stamp_lag": 15,
+     "status": "new",
+     "tick": 16
+    }
+   ],
+   "poll_interval": 5
+  },
+  "question": "Can watermark with a 10 s lookback miss a commit up to 30 s late?",
+  "strategy": "watermark_lookback"
+ },
+ {
+  "family": "reorder_unguarded",
+  "found": true,
+  "max_examples": 2000,
+  "minimal": {
+   "duplicates": 1,
+   "faults": [
+    [
+     "reorder",
+     1,
+     400
+    ]
+   ],
+   "final_mismatched_rows": 1,
+   "final_watermark": null,
+   "initial_rows": [
+    1,
+    2
+   ],
+   "missed": {
+    "update": 1
+   },
+   "ops": [
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 0,
+     "key": 1,
+     "kind": "update",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 1
+    },
+    {
+     "after_read": false,
+     "amount_cents": 100,
+     "customer_id": 0,
+     "key": 1,
+     "kind": "update",
+     "stamp_lag": 0,
+     "status": "new",
+     "tick": 6
+    }
+   ],
+   "poll_interval": 5
+  },
+  "question": "Can CDC without the sequence guard end wrong when batches arrive out of order?",
+  "strategy": "cdc_unguarded"
+ },
+ {
+  "family": "reorder_guarded",
+  "found": false,
+  "max_examples": 2000,
+  "question": "Can CDC with the sequence guard end wrong when batches arrive out of order?",
+  "strategy": "cdc"
+ }
+]

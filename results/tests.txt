@@ -1,0 +1,10 @@
+$ PYTHONPATH=src uv run --frozen pytest -q --durations=5
+........................................................................ [ 76%]
+......................                                                   [100%]
+============================= slowest 5 durations ==============================
+5.83s call     tests/test_runner.py::test_delta_sink_gives_the_same_metrics_as_the_reference_model
+4.69s call     tests/test_properties.py::test_delta_episode_equals_memory_episode
+2.40s call     tests/test_runner.py::test_experiment_outputs_are_byte_identical
+0.55s call     tests/test_properties.py::test_cdc_sink_equals_source_after_any_schedule
+0.44s call     tests/test_sink.py::test_delta_merge_matches_the_model
+94 passed in 17.11s

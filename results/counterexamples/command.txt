@@ -1,0 +1,1 @@
+feedcheck counterexamples --max-examples 2000 --out results/counterexamples

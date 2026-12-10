@@ -1,0 +1,1 @@
+feedcheck sweep-checksum --scenario all_faults --seeds 0-2 --out results/sweep_checksum

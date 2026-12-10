@@ -1,0 +1,130 @@
+{
+ "rows": [
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 4,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 64
+   },
+   "hashes_transferred": 0.0,
+   "rows_read_source": 5799.3,
+   "rows_transferred": 5799.3,
+   "strategy": "watermark_ge",
+   "variant": "watermark `>=` only",
+   "wrong_rows": 1118.7
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 4,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 64
+   },
+   "hashes_transferred": 0.0,
+   "rows_read_source": 109470.3,
+   "rows_transferred": 109470.3,
+   "strategy": "watermark_full_compare",
+   "variant": "full compare",
+   "wrong_rows": 0.0
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 2,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 16
+   },
+   "hashes_transferred": 6631.0,
+   "rows_read_source": 124519.3,
+   "rows_transferred": 20848.3,
+   "strategy": "watermark_checksum",
+   "variant": "checksum top=16 fanout=2 leaf=16",
+   "wrong_rows": 0.0
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 2,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 32
+   },
+   "hashes_transferred": 5039.3,
+   "rows_read_source": 151064.7,
+   "rows_transferred": 20848.3,
+   "strategy": "watermark_checksum",
+   "variant": "checksum top=32 fanout=2 leaf=16",
+   "wrong_rows": 0.0
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 4,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 64
+   },
+   "hashes_transferred": 4399.3,
+   "rows_read_source": 167144.0,
+   "rows_transferred": 20848.3,
+   "strategy": "watermark_checksum",
+   "variant": "checksum top=64 fanout=4 leaf=16",
+   "wrong_rows": 0.0
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 4,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 256
+   },
+   "hashes_transferred": 4302.3,
+   "rows_read_source": 238772.3,
+   "rows_transferred": 20848.3,
+   "strategy": "watermark_checksum",
+   "variant": "checksum top=256 fanout=4 leaf=16",
+   "wrong_rows": 0.0
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 8,
+    "leaf_width": 16,
+    "lookback": 120,
+    "top_width": 1024
+   },
+   "hashes_transferred": 4581.3,
+   "rows_read_source": 260731.3,
+   "rows_transferred": 20848.3,
+   "strategy": "watermark_checksum",
+   "variant": "checksum top=1024 fanout=8 leaf=16",
+   "wrong_rows": 0.0
+  },
+  {
+   "config": {
+    "compare_every": 3600,
+    "fanout": 4,
+    "leaf_width": 8,
+    "lookback": 120,
+    "top_width": 64
+   },
+   "hashes_transferred": 6389.0,
+   "rows_read_source": 175008.7,
+   "rows_transferred": 13664.0,
+   "strategy": "watermark_checksum",
+   "variant": "checksum top=64 fanout=4 leaf=8",
+   "wrong_rows": 0.0
+  }
+ ],
+ "scenario": "all_faults",
+ "seeds": [
+  0,
+  1,
+  2
+ ]
+}
