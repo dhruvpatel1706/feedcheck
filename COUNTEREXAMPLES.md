@@ -1,6 +1,6 @@
 # Counterexamples
 
-Two kinds of entries. First, the minimal schedules hypothesis found where a strategy ends with a wrong row, from `make counterexamples` (`results/counterexamples/counterexamples.json`; up to 2,000 examples per family, derandomized, so a rerun finds the same ones). Second, the bugs in my own first design that the tests and invariants caught while I built this.
+Two kinds of entries. First, the minimal schedules hypothesis found where a strategy ends with a wrong row, from `make counterexamples` (`results/counterexamples/counterexamples.json`; up to 2,000 examples per family, derandomized, so a rerun finds the same ones). Second, the bugs in my own first design that the tests and invariants caught while I built this (raw output in `results/first_design_bugs.txt`).
 
 Setting for every search: two rows at the start (ids 1 and 2, stamped 101 and 102 seconds before t = 0, so the watermark after the initial load is -101), a read every 5 s, a compare every 50 s, a 10 s lookback.
 
@@ -85,7 +85,7 @@ vs (47, 'paid', 56461, 5951)
 **Fix.** Name the columns in every insert.
 
 ### Bug 3: a bulk load that shares one timestamp
-**Found by:** reading the first smoke run's numbers. My first workload stamped all 20,000 starting rows at t = 0. `>=` then re-read the whole table on its first poll, and the lookback re-read it on its first three polls, which buried the steady-state comparison in tens of thousands of duplicate deliveries.
+**Found by:** reading the first smoke run's numbers. My first workload stamped all 20,000 starting rows at t = 0. `>=` then re-read the whole table on its first poll, and the lookback re-read it on its first three polls: 20,505 and 74,789 duplicate deliveries in one all-faults episode, against 79 for `>`, which buried the steady-state comparison.
 
 **Fix.** Starting rows carry stamps from 1 second to 30 days before t = 0. The effect itself is real and worth knowing: after a bulk load that stamps every row with one value, a `>=` watermark re-reads the whole load once.
 

@@ -1,0 +1,71 @@
+Raw output behind the "bugs in my own first design" section of COUNTEREXAMPLES.md.
+All captured on 2026-12-10 during the build, before the fixes were committed. The
+scripts were scratch files outside the repo. Long print lines are abbreviated with "...",
+and local paths are shortened to "/..."; nothing else is changed.
+
+======================================================================================
+Bug 1: frozen snapshot labelled one change too early (runtime lineage invariant)
+======================================================================================
+Script (smoke.py, first version):
+
+    import time
+    from feedcheck.workload import SCENARIOS, generate
+    from feedcheck.runner import run_episode, RunConfig
+    from feedcheck.strategies import STRATEGY_NAMES
+    import sys
+    scen = sys.argv[1] if len(sys.argv) > 1 else "all_faults"
+    sink = sys.argv[2] if len(sys.argv) > 2 else "memory"
+    t0=time.perf_counter(); sch = generate(SCENARIOS[scen], 0); print("gen", round(time.perf_counter()-t0,2), "s", len(sch.ops), "ops", sch.faults)
+    for name in STRATEGY_NAMES:
+        t0=time.perf_counter()
+        r = run_episode(sch, name, RunConfig(), sink=sink)
+        print(f"{name:24s} ...")   # printed wrong rows, missed, dup, writes, read, xfer, lag, alarms
+
+Command:
+    PYTHONPATH=src .venv/bin/python smoke.py all_faults memory
+
+Output (last lines):
+    File "/.../src/feedcheck/metrics.py", line 84, in applied
+      raise AssertionError(f"lineage broken for key {ch.key}: {ch} vs {truth}")
+    AssertionError: lineage broken for key 2335: Change(key=2335, version=23437, deleted=False, payload=(47, 'returned', 74237, 6315), cid=23304) vs (47, 'paid', 56461, 5951)
+
+The schedule had a frozen-export window starting at t=6318.
+
+======================================================================================
+Bug 3: every starting row stamped at t=0 (first smoke run after the bug 1 fix)
+======================================================================================
+Same command. Excerpt of the output (all-faults scenario, seed 0, uniform keys):
+    watermark_gt               0.18s wrong=1354 ... dup=79 writes=6021 read=6021 ...
+    watermark_ge               0.21s wrong=1270 ... dup=20505 writes=26501 read=26530 ...
+    watermark_lookback         0.31s wrong=1223 ... dup=74789 writes=79824 read=80677 ...
+
+======================================================================================
+Bug 2: positional INSERT broke after schema drift (first run of the test)
+======================================================================================
+Command:
+    .venv/bin/python -m pytest -q -x
+
+Output (excerpt):
+    >           self.db.execute("INSERT INTO orders VALUES (?, ?, ?, ?, ?)", (op.key, *new))
+    E           sqlite3.OperationalError: table orders has 6 columns but 5 values were supplied
+    FAILED tests/test_monitor.py::test_schema_drift_alarms_and_fails_closed - sql...
+
+======================================================================================
+Delta Lake probe: two source rows for one new key (before the sink was written)
+======================================================================================
+Script (probe.py), relevant part:
+
+    schema = pa.schema([("id", pa.int64()), ("amount", pa.int64()), ("_version", pa.int64()), ("_deleted", pa.bool_())])
+    ... merge(batch): dt.merge(source=batch, predicate="t.id = s.id", source_alias="s", target_alias="t")
+                        .when_matched_update_all(predicate="s._version > t._version")
+                        .when_not_matched_insert_all().execute()
+    dup = pa.table({"id":[5,5], "amount":[1,2], "_version":[3,4], "_deleted":[False,False]}, schema=schema)
+
+Command:
+    .venv/bin/python -I probe.py
+
+Output (excerpt):
+    deltalake 1.7.0 pyarrow 25.0.1
+    replay {'num_source_rows': 2, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 0, ...} version 1
+    dup-key batch {'num_source_rows': 2, 'num_target_rows_inserted': 2, 'num_target_rows_updated': 0, ...} version 2
+    {'id': [1, 2, 3, 4, 5, 5], 'amount': [10, 21, 30, 40, 1, 2], '_version': [1, 2, 1, 2, 3, 4], '_deleted': [False, False, False, False, False, False]}
