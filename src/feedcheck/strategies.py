@@ -12,11 +12,10 @@ Strategies see the sink only through ``live()`` (for compares). They never read 
 
 from __future__ import annotations
 
-import bisect as _bisect
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from feedcheck.checksum import MASK64, Summary, bisect, payload_hash
+from feedcheck.checksum import MemorySide, Summary, bisect
 from feedcheck.model import Change, Payload
 from feedcheck.source import Gateway, Read
 
@@ -72,29 +71,6 @@ class Watermark(Strategy):
 
     def poll(self, gw: Gateway, sink: SinkView, tick: int) -> list[Change]:
         return self._read_watermark(gw)
-
-
-class _MemorySide:
-    """Sink side of a checksum compare, over the sink's live rows plus this poll's batch."""
-
-    def __init__(self, rows: dict[int, Payload]) -> None:
-        self._rows = rows
-        self._keys = sorted(rows)
-        self._hashes = [payload_hash(k, rows[k]) for k in self._keys]
-
-    def _span(self, lo: int, hi: int) -> range:
-        return range(_bisect.bisect_left(self._keys, lo), _bisect.bisect_left(self._keys, hi))
-
-    def summaries(self, lo: int, hi: int, width: int) -> dict[int, Summary]:
-        out: dict[int, Summary] = {}
-        for i in self._span(lo, hi):
-            b = (self._keys[i] - lo) // width
-            count, total = out.get(b, (0, 0))
-            out[b] = (count + 1, (total + self._hashes[i]) & MASK64)
-        return out
-
-    def rows(self, lo: int, hi: int) -> dict[int, Payload]:
-        return {self._keys[i]: self._rows[self._keys[i]] for i in self._span(lo, hi)}
 
 
 class _SourceSide:
@@ -177,7 +153,7 @@ class WatermarkPlusCompare(Watermark):
     def _checksum_compare(self, gw: Gateway, target: dict[int, Payload]) -> list[Change]:
         stats = bisect(
             _SourceSide(gw),
-            _MemorySide(target),
+            MemorySide(target),
             0,
             KEY_SPACE_END,
             self.top_width,

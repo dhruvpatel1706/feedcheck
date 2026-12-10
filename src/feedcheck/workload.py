@@ -201,9 +201,13 @@ def generate(sc: Scenario, seed: int, poll_interval: int = 60) -> Schedule:
 
 @dataclass(frozen=True)
 class Step:
-    """One abstract write, as hypothesis generates it. ``compile_steps`` makes it valid."""
+    """One abstract write, as hypothesis generates it. ``compile_steps`` makes it valid.
 
-    gap: int  # seconds after the previous step
+    Steps carry absolute ticks, not gaps, so the shrinker can delete one step without moving
+    every later one.
+    """
+
+    at: int  # requested commit second
     kind: OpKind
     pick: int = 0  # which live key, modulo the number of live keys
     late: int = 0  # requested stamp lag in seconds (0 = on time)
@@ -220,17 +224,16 @@ def compile_steps(
     name: str = "steps",
     seed: int = 0,
 ) -> Schedule:
-    keys = _Keys(initial)
-    ops: list[Op] = []
-    tick = 0
-    sticky_after = -1  # once a commit lands after the read in a second, later ones do too
-    for st in steps:
-        tick = max(1, tick + st.gap)
-        after = st.after_read or tick == sticky_after
+    placed = []
+    for i, st in enumerate(steps):
+        tick = max(1, st.at)
         if st.after_read:
             tick = -(-tick // poll_interval) * poll_interval
-        if after:
-            sticky_after = tick
+        placed.append((tick, st.after_read, i, st))
+    placed.sort(key=lambda p: (p[0], p[1], p[2]))  # commit order; keys are chosen in it
+    keys = _Keys(initial)
+    ops: list[Op] = []
+    for tick, after, _, st in placed:
         kind = st.kind if keys.live else OpKind.INSERT
         status = STATUSES[st.amount % len(STATUSES)]
         amount = 100 + st.amount
