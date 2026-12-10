@@ -102,6 +102,9 @@ class _Keys:
 def _window(
     rng: random.Random, kind: FaultKind, length: int, duration: int, poll: int
 ) -> FaultWindow:
+    # Windows start after the first fifth of the episode and end at least two polls before it
+    # ends, shortened if they would not fit.
+    length = max(1, min(length, duration - duration // 5 - 2 * poll))
     start = rng.randint(duration // 5, max(duration // 5, duration - length - 2 * poll))
     return FaultWindow(kind, start, start + length)
 

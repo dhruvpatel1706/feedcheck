@@ -32,6 +32,7 @@ packages = ["src/feedcheck"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src", "."]
 addopts = "-ra --strict-markers"
 markers = [
     "localhost: test may open sockets to 127.0.0.1 only (none in this suite today)",

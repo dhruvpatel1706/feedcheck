@@ -116,7 +116,11 @@ class Source:
             if prev is not None or op.key in self._hist_pos:
                 raise ValueError(f"insert of existing or reused key {op.key}")
             new = (op.customer_id, op.status, op.amount_cents, stamp)
-            self.db.execute("INSERT INTO orders VALUES (?, ?, ?, ?, ?)", (op.key, *new))
+            self.db.execute(
+                "INSERT INTO orders (id, customer_id, status, amount_cents, updated_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (op.key, *new),
+            )
         elif prev is None:
             raise ValueError(f"{op.kind} of missing key {op.key}")
         elif op.kind is OpKind.UPDATE:
