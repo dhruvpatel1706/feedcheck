@@ -2,7 +2,7 @@
 # after `make sync`.
 export PYTHONPATH := src
 UV ?= uv
-RUN := $(UV) run --frozen
+RUN := $(UV) run --frozen --quiet
 
 QUICK_SEEDS ?= 0-4
 FULL_SEEDS ?= 0-19
