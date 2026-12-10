@@ -28,12 +28,12 @@ These numbers come from the reference sink, an in-memory model of the merge. The
 
 ```bash
 make sync          # uv sync --frozen (Python 3.12, deltalake 1.7.0, pyarrow 25.0.1)
-make check         # ruff, mypy --strict, 94 tests with the network blocked
+make check         # ruff, mypy --strict, 95 tests with the network blocked
 make reproduce     # every table above, about 9 minutes (breakdown below)
 make experiment    # tonight: the full matrix on Delta, 20 seeds, about 95 minutes
 ```
 
-`make reproduce` runs five targets. Each writes its exact command to `command.txt` and its raw output under `results/`:
+`make reproduce` runs six targets. Each writes its exact command to `command.txt` and its raw output under `results/`:
 
 | Target | What it runs | Wall time measured here |
 |---|---|---|
@@ -42,6 +42,7 @@ make experiment    # tonight: the full matrix on Delta, 20 seeds, about 95 minut
 | `make sweep` | checksum compare cost against bucket shape | 15 s |
 | `make counterexamples` | minimal failing schedules, up to 2,000 examples per family | 9 s |
 | `make determinism` | `quick` again in a scratch folder, compared byte for byte | 1 min 54 s |
+| `make ablation-uniform-keys` | the out-of-order scenario with uniformly random keys, CDC with and without the guard | 2 s |
 
 Measured on one Apple M5 Pro laptop (24 GB, macOS 27.2); the shell `time` lines are in `results/make_timings.txt`. The two `quick` runs produced byte-identical `episodes.jsonl`, `summary.json`, `summary.md` and `headline.md` (`results/determinism.txt`).
 
@@ -77,7 +78,7 @@ seeded schedule ──► SQLite source ──► gateway ──► loader (one 
 
 ## Tests
 
-94 tests: 14 hypothesis property tests and 5 that write real Delta tables (`results/tests.txt`, `results/test_inventory.txt`). A `conftest.py` patches Python's socket layer so any connection or DNS lookup fails; a test may reach 127.0.0.1 only if marked `localhost`. Hypothesis runs derandomized with no example database. Properties include: after any generated schedule with any mix of faults, the CDC sink equals the source; both compare strategies converge; replaying any batch at any later point changes nothing; the guarded merge does not depend on arrival order; bisection finds exactly the rows a full compare finds; a Delta episode gives the same metrics as the reference model.
+95 tests: 14 hypothesis property tests and 5 that write real Delta tables (`results/tests.txt`, `results/test_inventory.txt`). A `conftest.py` patches Python's socket layer so any connection or DNS lookup fails; a test may reach 127.0.0.1 only if marked `localhost`. Hypothesis runs derandomized with no example database. Properties include: after any generated schedule with any mix of faults, the CDC sink equals the source; both compare strategies converge; replaying any batch at any later point changes nothing; the guarded merge does not depend on arrival order; bisection finds exactly the rows a full compare finds; a Delta episode gives the same metrics as the reference model.
 
 ## License
 

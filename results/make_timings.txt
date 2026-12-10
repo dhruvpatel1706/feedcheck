@@ -17,4 +17,11 @@ $ time (make counterexamples > ce_make.log 2>&1)
 $ time (make determinism > det_make.log 2>&1)
 ( make determinism > ... 2>&1; )  103.57s user 3.96s system 94% cpu 1:54.10 total
 
-Sum: 112.20 + 283.62 + 15.03 + 8.66 + 114.10 = 533.61 s (about 9 minutes).
+$ time (make ablation-uniform-keys 2>&1 | tail -3)
+( make ablation-uniform-keys 2>&1 | tail -3; )  2.00s user 0.06s system 97% cpu 2.120 total
+
+Sum: 112.20 + 283.62 + 15.03 + 8.66 + 114.10 + 2.12 = 535.73 s (about 9 minutes).
+
+Rerun after adding `--set` (same outputs, byte-identical to the committed results/quick):
+$ time (make determinism > det2.log 2>&1)
+( make determinism > ... 2>&1; )  74.44s user 0.26s system 99% cpu 1:14.78 total

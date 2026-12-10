@@ -11,5 +11,5 @@ First version.
 - Ground-truth lineage per row: exact freshness lag per change, missed changes by kind, duplicate deliveries, and an invariant that fails the run on a mislabelled row.
 - Monitor: heartbeat-based frozen-export and stale-data alarms, error classes with backoff, schema drift fails closed.
 - `feedcheck` CLI and `make reproduce`: quick matrix, Delta crosscheck, checksum bucket-shape sweep, minimal counterexample search, byte-identical rerun, uniform-key ablation.
-- 94 tests (14 hypothesis property tests, 5 on real Delta tables) with the network blocked.
+- 95 tests (14 hypothesis property tests, 5 on real Delta tables) with the network blocked.
 - Fixed before release: the frozen snapshot's position was one change too early (caught by the lineage invariant); positional inserts broke under schema drift; fault windows could outlast short episodes; starting rows shared one timestamp.

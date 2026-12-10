@@ -66,3 +66,11 @@ def test_delta_sink_gives_the_same_metrics_as_the_reference_model() -> None:
         assert delta.extra["delta_commits"] > 0
         delta.extra.clear()
         assert delta == mem, strategy
+
+
+def test_scenario_overrides_apply_and_reject_unknown_fields() -> None:
+    plan = Plan(("out_of_order",), ("cdc",), (0,), overrides=(("hot_share", "0"),))
+    assert plan.scenario("out_of_order").hot_share == 0.0
+    assert plan.scenario("out_of_order").reorder == SCENARIOS["out_of_order"].reorder
+    with pytest.raises(SystemExit):
+        Plan(("control",), ("cdc",), (0,), overrides=(("nope", "1"),)).scenario("control")
