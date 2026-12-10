@@ -20,7 +20,21 @@ A deterministic lab for incremental data loads. A seeded SQLite source plays bac
 
 These numbers come from the reference sink, an in-memory model of the merge. The same 63 seed-0 episodes run against a real Delta Lake table gave identical metrics: `63 identical, 0 different` (`results/crosscheck/same_metrics.txt`). Per-fault tables (control, hard deletes, silent updates, late commits, same-second commits, outage, frozen export, out-of-order) are in `results/quick/summary.md`.
 
-**Limits.** One machine, a SQLite source, one table, simulated time, no network partitions. The full 20-seed run on the Delta sink is prepared but **[NOT YET MEASURED]**. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+**The full matrix on Delta, 20 seeds** (`make experiment`, `results/full/`): 9 scenarios x 7 strategies x 20 seeds = 1,260 episodes against a real Delta Lake table.
+
+| Strategy | Episodes that ended with wrong rows |
+|---|---|
+| Watermark `>` | 100 of 180 (all 20 seeds of hard deletes, silent updates, late commits, same-second commits, all faults) |
+| Watermark `>=` | 80 of 180 (same-second commits fixed) |
+| Watermark `>=`, 2 min lookback | 80 of 180 |
+| Watermark `>=` + hourly full compare | 0 of 180 |
+| Watermark `>=` + hourly checksum bisection | 0 of 180 |
+| Log-based CDC (seq-guarded merge) | 0 of 180 |
+| Log-based CDC, no seq guard (ablation) | 38 of 180 (20 of 20 out-of-order, 18 of 20 all faults) |
+
+The all-faults headline barely moved from the 5-seed table above (`results/full/headline.md`): watermark-only `>` ended with 1,198.0 wrong rows per episode (1,186.2 with 5 seeds), the full compare read 20.7x the rows at the source (20.6x), the checksum compare transferred 19.5% of the full compare's rows (19.2%) while reading 1.54x as many (1.54x), and CDC read 1.40x the rows of watermark-only (1.39x). The 315 episodes both runs contain (seeds 0-4) have identical metrics: `315 identical, 0 different` (`results/full/same_metrics.txt`).
+
+**Limits.** One machine, a SQLite source, one table, simulated time, no network partitions. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ---
 
@@ -30,7 +44,7 @@ These numbers come from the reference sink, an in-memory model of the merge. The
 make sync          # uv sync --frozen (Python 3.12, deltalake 1.7.0, pyarrow 25.0.1)
 make check         # ruff, mypy --strict, 95 tests with the network blocked
 make reproduce     # every table above, about 9 minutes (breakdown below)
-make experiment    # tonight: the full matrix on Delta, 20 seeds, about 95 minutes
+make experiment    # the full matrix on Delta, 20 seeds, about 81 minutes measured here
 ```
 
 `make reproduce` runs six targets. Each writes its exact command to `command.txt` and its raw output under `results/`:
@@ -46,7 +60,7 @@ make experiment    # tonight: the full matrix on Delta, 20 seeds, about 95 minut
 
 Measured on one Apple M5 Pro laptop (24 GB, macOS 27.2); the shell `time` lines are in `results/make_timings.txt`. The two `quick` runs produced byte-identical `episodes.jsonl`, `summary.json`, `summary.md` and `headline.md` (`results/determinism.txt`).
 
-**Tonight's run.** `make experiment` is 9 x 7 x 20 = 1,260 Delta episodes. The seed-0 crosscheck measured 283.2 s for 63 Delta episodes (mean 4.50 s, median 4.63 s, `results/crosscheck/timing.json`), so expect about 95 minutes. No model and no network are involved.
+**The full run.** `make experiment` is 9 x 7 x 20 = 1,260 Delta episodes. It took 4,841 s of episode time (median 3.99 s, slowest 13.24 s per episode; `results/full/timing.json`), about 81 minutes wall clock against the 95 minutes estimated from the seed-0 crosscheck. No model and no network are involved.
 
 ## What it does
 
