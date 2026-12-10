@@ -1,9 +1,11 @@
-"""Command line: ``feedcheck experiment|sweep-checksum|counterexamples|episode``."""
+"""Command line: ``feedcheck experiment|sweep-checksum|counterexamples|episode|same-*``."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import shlex
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -20,6 +22,46 @@ from feedcheck.runner import RunConfig, run_episode
 from feedcheck.strategies import STRATEGY_NAMES
 from feedcheck.workload import SCENARIOS, generate
 
+DETERMINISTIC_FILES = ("episodes.jsonl", "summary.json", "summary.md", "headline.md")
+
+
+def _record_command(out: Path, argv: list[str]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "command.txt").write_text("feedcheck " + shlex.join(argv) + "\n")
+
+
+def _same_files(args: argparse.Namespace) -> int:
+    bad = 0
+    for name in DETERMINISTIC_FILES:
+        a = hashlib.sha256((Path(args.a) / name).read_bytes()).hexdigest()
+        b = hashlib.sha256((Path(args.b) / name).read_bytes()).hexdigest()
+        print(f"{'same' if a == b else 'DIFFERENT'}  {name}  {a}  {b}")
+        bad += a != b
+    return 1 if bad else 0
+
+
+def _load(folder: str) -> dict[tuple[str, str, int], dict[str, object]]:
+    out = {}
+    for line in (Path(folder) / "episodes.jsonl").read_text().splitlines():
+        rec = json.loads(line)
+        rec.pop("extra", None)
+        out[(rec["scenario"], rec["strategy"], rec["seed"])] = rec
+    return out
+
+
+def _same_metrics(args: argparse.Namespace) -> int:
+    a, b = _load(args.a), _load(args.b)
+    shared = sorted(set(a) & set(b))
+    different = [k for k in shared if a[k] != b[k]]
+    print(
+        f"compared {len(shared)} episodes present in both runs "
+        f"(every field except sink-specific extras): "
+        f"{len(shared) - len(different)} identical, {len(different)} different"
+    )
+    for k in different:
+        print("  different:", *k)
+    return 1 if different or not shared else 0
+
 
 def _experiment(args: argparse.Namespace) -> int:
     plan = Plan(
@@ -32,12 +74,14 @@ def _experiment(args: argparse.Namespace) -> int:
     workdir = Path(args.workdir) if args.workdir else None
     if workdir:
         workdir.mkdir(parents=True, exist_ok=True)
+    _record_command(Path(args.out), args.argv)
     run_plan(plan, Path(args.out), workdir=workdir)
     print((Path(args.out) / "headline.md").read_text())
     return 0
 
 
 def _sweep(args: argparse.Namespace) -> int:
+    _record_command(Path(args.out), args.argv)
     run_sweep(args.scenario, parse_seeds(args.seeds), Path(args.out))
     print((Path(args.out) / "sweep.md").read_text())
     return 0
@@ -47,7 +91,7 @@ def _counterexamples(args: argparse.Namespace) -> int:
     from feedcheck.counterexamples import FAMILIES, search  # needs hypothesis (dev group)
 
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
+    _record_command(out, args.argv)
     records = []
     for family in FAMILIES:
         record = search(family, max_examples=args.max_examples)
@@ -101,7 +145,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sink", choices=("memory", "delta"), default="memory")
     p.set_defaults(func=_episode)
 
+    p = sub.add_parser("same-files", help="compare the deterministic outputs of two runs")
+    p.add_argument("a")
+    p.add_argument("b")
+    p.set_defaults(func=_same_files)
+
+    p = sub.add_parser("same-metrics", help="compare per-episode metrics of two runs")
+    p.add_argument("a")
+    p.add_argument("b")
+    p.set_defaults(func=_same_metrics)
+
+    argv = list(sys.argv[1:] if argv is None else argv)
     args = parser.parse_args(argv)
+    args.argv = argv
     return int(args.func(args))
 
 

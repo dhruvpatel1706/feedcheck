@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install from the lockfile
+        run: uv sync --frozen
+      - name: Lint and types
+        run: make lint typecheck
+      - name: Tests (network blocked inside the suite)
+        run: make test
+      - name: Results reproduce byte for byte
+        run: make verify-quick
