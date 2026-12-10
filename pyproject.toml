@@ -1,0 +1,55 @@
+[project]
+name = "feedcheck"
+version = "0.1.0"
+description = "A deterministic fault lab for incremental data loads: correctness, freshness and cost of watermark, compare, checksum and log-based CDC strategies."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dhruv Patel" }]
+dependencies = [
+    "deltalake>=1.0",
+    "pyarrow>=18,<26",
+]
+
+[project.scripts]
+feedcheck = "feedcheck.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "mypy>=1.10",
+    "pytest>=8",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/feedcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "localhost: test may open sockets to 127.0.0.1 only (none in this suite today)",
+    "delta: test writes a real Delta Lake table through the deltalake package",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/feedcheck"]
+
+[[tool.mypy.overrides]]
+module = ["deltalake.*", "pyarrow.*"]
+ignore_missing_imports = true
